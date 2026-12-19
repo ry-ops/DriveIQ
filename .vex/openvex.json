@@ -1,0 +1,24 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/ry-ops/DriveIQ/blob/HEAD/.vex/openvex.json",
+  "author": "ry-ops",
+  "timestamp": "2026-12-19T14:28:37.508Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "GHSA-x9r9-c232-4q39"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/transformers"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "component_not_present",
+      "impact_statement": "transformers came from the Python backend (backend/uv.lock), which is no longer in the repo: DriveIQ is now a Cloudflare Workers app with only package-lock.json. No Python package ships.",
+      "status_notes": "confirmed by ry-ops",
+      "timestamp": "2026-12-19T14:28:37.508Z"
+    }
+  ]
+}
