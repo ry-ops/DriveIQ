@@ -1,0 +1,28 @@
+{
+  "about": "The made-up car in the README's screenshots (docs/screenshots), written down so the site's demo is the same car. Nothing here is a real vehicle.",
+  "vehicle": { "year": 2022, "make": "Demo Motors", "model": "Wayfarer", "trim": "Touring AWD", "color": "Lunar Gray" },
+  "today": "2026-11-14",
+  "miles": 38450,
+  "miles_per_month": 1000,
+  "schedule": {
+    "oil_change": { "interval_miles": 7500, "interval_months": 12 },
+    "tire_rotation": { "interval_miles": 7500, "interval_months": null }
+  },
+  "records": [
+    { "maintenance_type": "tire_rotation", "date_performed": "2026-05-09", "mileage": 31200 },
+    { "maintenance_type": "oil_change", "date_performed": "2026-05-09", "mileage": 31200 },
+    { "maintenance_type": "oil_change", "date_performed": "2025-11-01", "mileage": 24900 },
+    { "maintenance_type": "cabin_filter", "date_performed": "2025-11-01", "mileage": 24900 },
+    { "maintenance_type": "wiper_blades", "date_performed": "2025-10-12", "mileage": 24300 },
+    { "maintenance_type": "brake_fluid", "date_performed": "2024-09-20", "mileage": 15100 }
+  ],
+  "manual": {
+    "question": "How much oil does the engine take?",
+    "answer": [
+      "The engine takes 4.8 qt (4.5 L) with the oil filter, or 4.4 qt (4.2 L) without it.",
+      "Use SAE 0W-20 synthetic oil (API SP), and the filter is part DM-15400."
+    ],
+    "cite": "Owner's Manual p.3",
+    "pages": ["Cover", "Maintenance schedule", "Engine oil", "Tires", "Climate control", "Warning lights"]
+  }
+}

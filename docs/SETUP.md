@@ -77,7 +77,7 @@ Open your app's address again. Access asks you to sign in, and then DriveIQ's fi
 1. **Add your vehicle**: year, make, model and current mileage. The VIN is optional.
 2. **Upload your owner's manual**: **Settings** → **Documents** → **Upload**, and pick the PDF. DriveIQ reads it in your browser, indexes the text, then saves an image of every page so Aiana can show the pages it used. A 500-page manual takes a few minutes; the text is searchable as soon as the first part finishes. Add your maintenance guide and any service records the same way.
 3. **Match the maintenance schedule to your manual**: **Settings** → **Maintenance schedule** starts with general intervals. Change them to what your owner's manual says, and add or remove services.
-4. **Log what's been done**: on **Home**, use **Log service** on a forecast card, or ask Aiana ("I had the oil changed today at 42,000 miles").
+4. **Log what's been done**: on **Home**, use **Log service** on a forecast card.
 5. **Ask Aiana a test question**, e.g. *"How much oil does the engine take?"* The answer should cite a page from your manual and show its thumbnail.
 
 Optional: **Home** → **Recalls** → **Check NHTSA now** looks up recalls for your make, model and year.

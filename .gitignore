@@ -7,3 +7,7 @@ dist/
 .DS_Store
 # Your own documents never belong in the repo; upload them in the app.
 *.pdf
+# The built site and its caches
+_site/
+site/stills/
+__pycache__/
