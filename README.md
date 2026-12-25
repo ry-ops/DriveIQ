@@ -26,10 +26,10 @@ Hold the button on [the website](https://ry-ops.github.io/DriveIQ/) to drive a m
 It has four screens: Home, Maintenance, Aiana and Settings. Select one to see it full size. The car in all of them is made up.
 
 <p align="center">
-<a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" alt="Home: a demo vehicle with its odometer, service history count and recalls, and a What's Next list of reminders and forecast services" width="49%"></a>
-<a href="docs/screenshots/aiana.png"><img src="docs/screenshots/aiana.png" alt="Aiana: an answer about engine oil from a demo owner's manual, with thumbnails of the pages it used" width="49%"></a>
-<a href="docs/screenshots/maintenance.png"><img src="docs/screenshots/maintenance.png" alt="Maintenance: upcoming services marked Overdue, Due soon or with the miles left, the service history below them, and a calendar" width="49%"></a>
-<a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" alt="Settings: the maintenance schedule with miles and months for each service, the documents Aiana can search, and the specs you've confirmed" width="49%"></a>
+<a href="docs/screenshots/home.png"><img src="docs/screenshots/home.png" alt="Home: a demo vehicle with its odometer, service history count and recalls, and a What's Next list of reminders and forecast services" width="49%" align="top"></a>
+<a href="docs/screenshots/aiana.png"><img src="docs/screenshots/aiana.png" alt="Aiana: an answer about engine oil from a demo owner's manual, with thumbnails of the pages it used" width="49%" align="top"></a>
+<a href="docs/screenshots/maintenance.png"><img src="docs/screenshots/maintenance.png" alt="Maintenance: upcoming services marked Overdue, Due soon or with the miles left, the service history below them, and a calendar" width="49%" align="top"></a>
+<a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" alt="Settings: the maintenance schedule with miles and months for each service, the documents Aiana can search, and the specs you've confirmed" width="49%" align="top"></a>
 </p>
 
 ## Set it up
