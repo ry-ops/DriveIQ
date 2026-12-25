@@ -66,6 +66,7 @@ CAR = f"{DEMO['vehicle']['year']} {DEMO['vehicle']['make']} {DEMO['vehicle']['mo
 # that isn't listed here fails the build, so a new section can't silently go missing.
 QUESTIONS = {
     "What it does": ("what", "What is DriveIQ?"),
+    "Set it up": ("setup", "How do I set it up?"),
     "How it's built": ("built", "Where does my data live?"),
     "Under the hood": ("aiana", "What happens when I ask Aiana a question?"),
     "Upgrading from v1": ("upgrade", "I used version 1. What changes?"),
@@ -92,7 +93,6 @@ EXTRA = {
     "manual": "How do I add my owner's manual?",
     "lock": "Who can see my records?",
     "recalls": "Does it check for recalls?",
-    "setup": "How do I set it up?",
     "changes": "What's new in DriveIQ?",
     "faq": "DriveIQ FAQ",
 }
@@ -712,6 +712,7 @@ def recalls_band() -> str:
 
 
 def setup_band() -> str:
+    aid, q = QUESTIONS["Set it up"]
     lis = "".join(f'<li><a href="setup/#{SETUP_ANCHORS[k]}">{html.escape(n)}</a></li>' for k, n in zip([k for k in SETUP_ANCHORS if k[0].isdigit()], art.route_stops()))
     body = (
         '<p class="answer">Four stops and about 20 minutes, most of it waiting. You need a Cloudflare account, an Anthropic API key and a GitHub account. A button '
@@ -721,7 +722,7 @@ def setup_band() -> str:
         '<ul class="cta"><li><a class="btn on" href="setup/">Open the setup guide</a></li></ul>'
         '<p class="aside">The guide keeps your ticks, so you can stop and come back. Read it before you press the deploy button: DriveIQ stays locked until the login is on.</p>'
     )
-    return band("setup", EXTRA["setup"], 9, "Set it up", body, alt=True)
+    return band(aid, q, 9, "Set it up", body, alt=True)
 
 
 def free_band() -> str:
