@@ -304,13 +304,21 @@ Each new site meets every line, or says in its pull request why a line doesn't a
       paints black.
 - [ ] **A grid item in a phone layout names its column.** Auto-placement put a field into the
       30px icon column on the planner. Check every form at 390px and 320px.
+- [ ] **Every drawing fits its frame**, checked by a test. The phone version of a scene is taller
+      than you think once its last row wraps, and what falls below the frame is cut off without a word.
+- [ ] **A counter never runs below zero.** The first animation frame can carry a time from before
+      the counter started, so clamp the progress at both ends.
+- [ ] **The README and the site point at each other.** The README's picture is the site's demo, its
+      setup steps link to the guide's stops in order, and a test follows every link and picture in it.
 
 ### Divergences (why some lines above don't apply)
 
-- **No real-browser check before the first merge.** The session that built this had no browser that
-  could open an unpublished page. The scripts were run against the built pages in jsdom, and every
-  page was laid out at 390px and 1280px in light and dark with WeasyPrint, which found two layout
-  bugs. WebKit, touch, the slider and the moving pictures still want a look once the site is up.
+- **The first real-browser check came after the merge.** The session that built this had no browser
+  that could open an unpublished page. The scripts were run against the built pages in jsdom, and
+  every page was laid out at 390px and 1280px in light and dark with WeasyPrint, which found two
+  layout bugs. Chromium on the live site then found four that neither could show: counters that
+  flashed a negative number, mileposts bunched at the top of the side road, their hover labels
+  squeezed, and the bottom of the phone drawing of Aiana cut off. Safari and touch are still unseen.
 - **No live count of anything but stars**, and no store listing: DriveIQ is a deploy button.
 - **No real recall data.** The recall scene shows blank rows, because a made-up recall could be
   mistaken for a real one.

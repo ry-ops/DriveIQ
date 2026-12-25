@@ -133,7 +133,7 @@
     if (reduce || still() || !end) { put(end); return; }
     const t0 = performance.now(), ms = 1100;
     const step = now => {
-      const k = Math.min(1, (now - t0) / ms);
+      const k = Math.max(0, Math.min(1, (now - t0) / ms));  // the first frame can start before t0
       put(k < 1 ? end * (1 - Math.pow(1 - k, 3)) : end);
       if (k < 1) requestAnimationFrame(step);
     };
@@ -209,7 +209,7 @@
     const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k" : String(n);
     const show = n => starEls.forEach(el => {
       el.textContent = fmt(n);
-      el.setAttribute("aria-label", `${n.toLocaleString("en-US")} stars`);
+      el.setAttribute("aria-label", `${n.toLocaleString("en-US")} ${n === 1 ? "star" : "stars"}`);
     });
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}

@@ -520,7 +520,7 @@ ASK_DESC = ("In the Aiana chat someone asks: How much oil does the engine take? 
 def ask_scene(*, narrow: bool = False) -> str:
     dur = _dur("ask")
     m = DEMO["manual"]
-    W, H = (420, 738) if narrow else (860, 536)
+    W, H = (420, 792) if narrow else (860, 536)
     p = "askn" if narrow else "ask"
     b = [f'<rect class="deskbg" width="{W}" height="{H}"/>']
     # the chat

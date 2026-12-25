@@ -392,6 +392,27 @@ console.log(JSON.stringify([oil(38699, D.DEMO.records), oil(38700, D.DEMO.record
     def test_readme_links_the_site(self):
         self.assertIn(B.SITE, S.readme())
 
+    def test_readme_links_resolve(self):
+        """Every file the README shows or links is in the repository, and every page and anchor of
+        this site that it links exists."""
+        md, n = S.readme(), 0
+        for url in re.findall(r'(?:src|href|srcset)="([^"]+)"', md) + re.findall(r"\]\(([^)\s]+)\)", md):
+            if url.startswith(B.SITE):
+                path, _, frag = url[len(B.SITE):].partition("#")
+                name = path + "index.html" if path in ("", "planner/", "setup/") else path
+                self.assertTrue((self.out / name).is_file(), url)
+                if frag:
+                    self.assertIn(f'id="{frag}"', (self.out / name).read_text(), url)
+            elif not url.startswith("http"):
+                self.assertTrue((S.ROOT / url).exists(), url)
+            n += 1
+        self.assertGreater(n, 30)
+
+    def test_readme_setup_steps_are_the_guides(self):
+        """The README's four steps point at the setup guide's numbered headings, in order."""
+        stops = [v for k, v in B.SETUP_ANCHORS.items() if k[0].isdigit()]
+        self.assertEqual(re.findall(r"(?m)^\d\. \[[^\]]+\]\(\S+/setup/#([\w-]+)\)", S.section("Set it up")), stops)
+
     # --- links, ids and code -----------------------------------------------------------------
 
     def test_links_resolve(self):
@@ -508,6 +529,19 @@ console.log(JSON.stringify([oil(38699, D.DEMO.records), oil(38700, D.DEMO.record
     def test_scenes(self):
         self.assertEqual(len(re.findall(r'<svg class="art wide"', self.html)), 7)
         self.assertEqual(len(re.findall(r'<svg class="art narrow"', self.html)), 7, "each picture is drawn again for phones")
+
+    def test_scenes_fit_their_frames(self):
+        """Nothing in a drawing sits below or beside its frame, where it would be cut off."""
+        for name in ("forecast", "ask", "upload", "lock", "built", "recall", "route"):
+            for narrow in (False, True):
+                svg = getattr(art, name + "_scene")(narrow=narrow)
+                w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups())
+                for tag in re.findall(r"<(?:rect|text)\b[^>]*>", svg):
+                    at = {k: float(v) for k, v in re.findall(r'\b(x|y|width|height)="(-?[\d.]+)"', tag)}
+                    where = f"{name} {'narrow' if narrow else 'wide'}: {tag[:90]}"
+                    self.assertLessEqual(at.get("y", 0) + at.get("height", 0), h, where)
+                    if tag.startswith("<rect"):
+                        self.assertLessEqual(at.get("x", 0) + at.get("width", 0), w, where)
 
     def test_svg_transforms_measure_from_the_drawing(self):
         self.assertIn(".art g,.art path,.art rect,.art circle{transform-box:view-box}", B.CSS)
