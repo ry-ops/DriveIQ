@@ -4,6 +4,8 @@
 
 Your vehicle's service history, reminders and manuals in one place, with **Aiana**, an assistant that answers from your own documents and cites the page. DriveIQ runs on your own Cloudflare account, behind a login only you can pass.
 
+**[ry-ops.github.io/DriveIQ](https://ry-ops.github.io/DriveIQ/)**: a dashboard you can drive, a [service planner](https://ry-ops.github.io/DriveIQ/planner/) for your own car, and the [setup guide](https://ry-ops.github.io/DriveIQ/setup/) as a checklist.
+
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ry-ops/DriveIQ)
 
 **Before you click:** read [docs/SETUP.md](docs/SETUP.md). You'll need an Anthropic API key, and DriveIQ stays locked until you turn on Cloudflare Access (a two-minute step the guide walks through).
