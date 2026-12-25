@@ -6,6 +6,23 @@ import type { Env } from '../env.js';
 
 export const maintenanceRoutes = new Hono<{ Bindings: Env }>();
 
+interface MaintenanceInput {
+	vehicle_id: number;
+	maintenance_type: string;
+	date_performed: string;
+	mileage: number;
+	description?: string | null;
+	cost?: number | null;
+	parts_cost?: number | null;
+	labor_cost?: number | null;
+	service_provider?: string | null;
+	location?: string | null;
+	parts_used?: string | null; // JSON-encoded, like documents and photos
+	notes?: string | null;
+	documents?: string | null;
+	photos?: string | null;
+}
+
 async function syncRemindersWithMaintenance(
 	db: D1Database,
 	vehicleId: number,
@@ -96,8 +113,8 @@ maintenanceRoutes.get('/:id{[0-9]+}', async (c) => {
 });
 
 maintenanceRoutes.post('/', async (c) => {
-	const body = await c.req.json();
-	const required = ['vehicle_id', 'maintenance_type', 'date_performed', 'mileage'];
+	const body = await c.req.json<MaintenanceInput>();
+	const required = ['vehicle_id', 'maintenance_type', 'date_performed', 'mileage'] as const;
 	for (const field of required) {
 		if (body[field] === undefined) return c.json({ detail: `Missing field: ${field}` }, 400);
 	}
@@ -153,7 +170,7 @@ maintenanceRoutes.patch('/:id{[0-9]+}', async (c) => {
 	const existing = await c.env.DB.prepare('SELECT * FROM maintenance_records WHERE id = ?').bind(id).first();
 	if (!existing) return c.json({ detail: 'Maintenance record not found' }, 404);
 
-	const body = await c.req.json();
+	const body = await c.req.json<Partial<MaintenanceInput>>();
 	const sets: string[] = [];
 	const values: unknown[] = [];
 	for (const field of UPDATABLE_FIELDS) {
