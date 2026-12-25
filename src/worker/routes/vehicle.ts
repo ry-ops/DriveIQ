@@ -6,6 +6,22 @@ import type { Env } from '../env.js';
 
 export const vehicleRoutes = new Hono<{ Bindings: Env }>();
 
+interface VehicleInput {
+	year: number;
+	make: string;
+	model: string;
+	vin?: string | null;
+	trim?: string | null;
+	engine?: string | null;
+	transmission?: string | null;
+	drivetrain?: string | null;
+	color_exterior?: string | null;
+	color_interior?: string | null;
+	purchase_date?: string | null;
+	purchase_mileage?: number | null;
+	current_mileage?: number | null;
+}
+
 vehicleRoutes.get('/', async (c) => {
 	const vehicle = await c.env.DB.prepare('SELECT * FROM vehicles LIMIT 1').first();
 	if (!vehicle) return c.json({ detail: 'Vehicle not found' }, 404);
@@ -13,8 +29,8 @@ vehicleRoutes.get('/', async (c) => {
 });
 
 vehicleRoutes.post('/', async (c) => {
-	const body = await c.req.json();
-	for (const field of ['year', 'make', 'model']) {
+	const body = await c.req.json<VehicleInput>();
+	for (const field of ['year', 'make', 'model'] as const) {
 		if (body[field] === undefined || body[field] === '') return c.json({ detail: `Missing field: ${field}` }, 400);
 	}
 	// Single-vehicle app: adding is a first-run step, not a second vehicle.
@@ -56,7 +72,7 @@ vehicleRoutes.patch('/', async (c) => {
 	const existing = await c.env.DB.prepare('SELECT * FROM vehicles LIMIT 1').first();
 	if (!existing) return c.json({ detail: 'Vehicle not found' }, 404);
 
-	const body = await c.req.json();
+	const body = await c.req.json<Partial<VehicleInput>>();
 	const sets: string[] = [];
 	const values: unknown[] = [];
 
