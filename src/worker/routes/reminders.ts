@@ -7,6 +7,30 @@ import { parseMaintenanceTypes, serializeMaintenanceTypes, updateReminder, withR
 
 export const reminderRoutes = new Hono<{ Bindings: Env }>();
 
+interface ReminderInput {
+	vehicle_id: number;
+	title: string;
+	reminder_type: string;
+	description?: string | null;
+	category?: string | null;
+	maintenance_type?: string | string[] | null;
+	due_date?: string | null;
+	due_mileage?: number | null;
+	is_recurring?: boolean | number;
+	recurrence_interval_days?: number | null;
+	recurrence_interval_miles?: number | null;
+	notify_days_before?: number | null;
+	notify_miles_before?: number | null;
+}
+
+// What was done, when it differs from the defaults. The body can be left out.
+interface CompleteInput {
+	mileage?: number;
+	cost?: number | null;
+	service_provider?: string | null;
+	notes?: string | null;
+}
+
 reminderRoutes.get('/', async (c) => {
 	const activeOnly = c.req.query('active_only') !== 'false';
 	let sql = 'SELECT * FROM reminders';
@@ -53,8 +77,8 @@ reminderRoutes.get('/:id{[0-9]+}', async (c) => {
 });
 
 reminderRoutes.post('/', async (c) => {
-	const body = await c.req.json();
-	const required = ['vehicle_id', 'title', 'reminder_type'];
+	const body = await c.req.json<ReminderInput>();
+	const required = ['vehicle_id', 'title', 'reminder_type'] as const;
 	for (const field of required) {
 		if (body[field] === undefined) return c.json({ detail: `Missing field: ${field}` }, 400);
 	}
@@ -100,7 +124,7 @@ reminderRoutes.patch('/:id{[0-9]+}', async (c) => {
 	const existing = await c.env.DB.prepare('SELECT * FROM reminders WHERE id = ?').bind(id).first();
 	if (!existing) return c.json({ detail: 'Reminder not found' }, 404);
 
-	const body = await c.req.json();
+	const body = await c.req.json<Record<string, unknown>>();
 	const updated = await updateReminder(c.env, id, body);
 	return c.json(withReferenceNumber(updated as Record<string, unknown>));
 });
@@ -110,8 +134,8 @@ reminderRoutes.post('/:id{[0-9]+}/complete', async (c) => {
 	const reminder = await c.env.DB.prepare('SELECT * FROM reminders WHERE id = ?').bind(id).first();
 	if (!reminder) return c.json({ detail: 'Reminder not found' }, 404);
 
-	const body = await c.req.json().catch(() => ({}) as Record<string, unknown>);
-	let mileage = body.mileage as number | undefined;
+	const body = await c.req.json<CompleteInput>().catch((): CompleteInput => ({}));
+	let mileage = body.mileage;
 	if (mileage === undefined) {
 		const vehicle = await c.env.DB.prepare('SELECT * FROM vehicles WHERE id = ?').bind(reminder.vehicle_id).first();
 		mileage = (vehicle?.current_mileage as number | undefined) ?? (reminder.due_mileage as number | undefined) ?? 0;
@@ -129,9 +153,9 @@ reminderRoutes.post('/:id{[0-9]+}/complete', async (c) => {
 			reminder.description ?? `Completed from reminder: ${reminder.title}`,
 			today,
 			mileage,
-			(body.cost as number | undefined) ?? null,
-			(body.service_provider as string | undefined) ?? null,
-			(body.notes as string | undefined) ?? 'Created automatically from completed reminder'
+			body.cost ?? null,
+			body.service_provider ?? null,
+			body.notes ?? 'Created automatically from completed reminder'
 		)
 		.run();
 
